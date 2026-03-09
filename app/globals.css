@@ -1,26 +1,195 @@
 @import "tailwindcss";
 
+/* Custom Font */
+@font-face {
+  font-family: "CustomFont";
+  src: url("/font1.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #ff6b35;
+  --primary-hover: #ff5722;
+  --badge-bg: #fff3e0;
+  --badge-text: #ff8c42;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --star-gold: #ffd700;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    "CustomFont",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+/* Hero gradient background */
+.hero-gradient {
+  background: radial-gradient(circle at 50% 0%, #fff5f7 0%, #ffffff 100%);
+}
+
+/* Custom button shadow */
+.btn-shadow {
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+}
+
+.btn-shadow:hover {
+  box-shadow: 0 6px 16px rgba(255, 107, 53, 0.3);
+}
+
+/* Avatar stack overlap */
+.avatar-stack > *:not(:first-child) {
+  margin-left: -8px;
+}
+
+/* Dotted border container */
+.dotted-border {
+  position: relative;
+}
+
+.dotted-border::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-left: 2px dotted #d1d5db;
+  border-right: 2px dotted #d1d5db;
+  border-bottom: 2px dotted #d1d5db;
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  pointer-events: none;
+}
+
+.dotted-border::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background: #d1d5db;
+  border-radius: 50%;
+}
+
+.dotted-border-right-circle::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  left: auto;
+  width: 8px;
+  height: 8px;
+  background: #d1d5db;
+  border-radius: 50%;
+}
+
+/* Dotted connector with circles */
+.dotted-connector {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dotted-line {
+  width: 20px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    #d1d5db 0,
+    #d1d5db 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.dotted-circle {
+  width: 6px;
+  height: 6px;
+  background: #d1d5db;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Hero dotted frame */
+.hero-dotted-frame {
+  position: relative;
+}
+
+.hero-dotted-frame::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  border: 2px dotted #d1d5db;
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+/* Corner circles for hero frame */
+.hero-dotted-frame .corner-circle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #d1d5db;
+  border-radius: 50%;
+}
+
+.hero-dotted-frame .corner-circle.top-left {
+  top: -25px;
+  left: -25px;
+}
+
+.hero-dotted-frame .corner-circle.top-right {
+  top: -25px;
+  right: -25px;
+}
+
+.hero-dotted-frame .corner-circle.bottom-left {
+  bottom: -25px;
+  left: -25px;
+}
+
+.hero-dotted-frame .corner-circle.bottom-right {
+  bottom: -25px;
+  right: -25px;
+}
+
+/* ── Marquee animation for logo strip ── */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.logos-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.logos-marquee:hover {
+  animation-play-state: paused;
 }
