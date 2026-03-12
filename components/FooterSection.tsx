@@ -122,6 +122,22 @@ export function FooterSection() {
           </div>
 
         </div>
+
+        {/* Bottom Bar: Horizontal Line, Copyright, Logo */}
+        <div className="mt-16 pt-8 border-t border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-full border border-gray-200 bg-orange-100 flex items-center justify-center overflow-hidden">
+              <img 
+                src="https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=F05A28&radius=50" 
+                alt="Avatar" className="w-full h-full object-cover" 
+              />
+            </div>
+            <span className={`text-[17px] font-medium text-[#18181b] tracking-tight ${poppins.className}`}>GetHireFR</span>
+          </div>
+          <p className="text-[14.5px] text-gray-500 font-medium">
+            &copy; {new Date().getFullYear()} GetHireFR. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );
