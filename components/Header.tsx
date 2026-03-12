@@ -18,14 +18,12 @@ export default function Header() {
       <div className="max-w-[1200px] mx-auto h-full px-4 md:px-6 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className={`flex items-center gap-2.5 text-[22px] md:text-2xl font-normal text-[#1a1a1a] relative z-20 ${poppins.className}`}>
-          {/* Desktop: Logo only, no text */}
           <img
             src="https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=F05A28&radius=50"
             alt="GetHireFR"
-            className="hidden md:block w-10 h-10 rounded-full"
+            className="w-8 h-8 md:w-10 md:h-10 rounded-full"
           />
-          {/* Mobile: Text only, no logo */}
-          <span className="md:hidden">GetHireFR</span>
+          GetHireFR
         </Link>
 
         {/* Desktop Navigation */}
